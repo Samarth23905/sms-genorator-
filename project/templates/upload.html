@@ -1,0 +1,32 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Upload Students</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-100 min-h-screen flex items-center justify-center">
+    <div class="w-full max-w-lg bg-white p-8 rounded shadow">
+      <h1 class="text-2xl font-bold mb-4">Upload Students CSV / Excel</h1>
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="mb-4">
+            {% for m in messages %}
+              <div class="text-red-600">{{ m }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data">
+        <input type="file" name="file" class="mb-4" accept=".csv,.xls,.xlsx" required />
+        <div class="flex justify-end">
+          <button class="bg-blue-600 text-white px-4 py-2 rounded">Upload</button>
+        </div>
+      </form>
+      <hr class="my-6" />
+      <p class="text-sm text-gray-600">Expected columns: <strong>USN</strong>, <strong>NAME</strong>, <strong>PARENTS_PHONE_NO</strong></p>
+    </div>
+  </body>
+</html>

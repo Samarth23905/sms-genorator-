@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mark Attendance</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 min-h-screen p-6">
+    <div class="max-w-4xl mx-auto bg-white p-6 rounded shadow">
+      <h2 class="text-xl font-semibold mb-4">Mark Attendance</h2>
+      <form action="{{ url_for('submit') }}" method="post">
+        <div class="overflow-x-auto">
+          <table class="min-w-full divide-y divide-gray-200">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">USN</th>
+                <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Name</th>
+                <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Parent Phone</th>
+                <th class="px-6 py-3 text-left text-sm font-medium text-gray-700">Attendance</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-100">
+              {% for s in students %}
+              <tr>
+                <td class="px-6 py-4 whitespace-nowrap">{{ s['USN'] }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ s['NAME'] }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">{{ s['PARENTS_PHONE_NO'] }}</td>
+                <td class="px-6 py-4 whitespace-nowrap">
+                  <div class="flex items-center space-x-4">
+                    <label class="inline-flex items-center">
+                      <input type="radio" name="status_{{ s['USN'] }}" value="Present" checked class="form-radio" />
+                      <span class="ml-2">Present</span>
+                    </label>
+                    <label class="inline-flex items-center">
+                      <input type="radio" name="status_{{ s['USN'] }}" value="Absent" class="form-radio" />
+                      <span class="ml-2">Absent</span>
+                    </label>
+                  </div>
+                  <input type="hidden" name="phone_{{ s['USN'] }}" value="{{ s['PARENTS_PHONE_NO'] }}" />
+                  <input type="hidden" name="name_{{ s['USN'] }}" value="{{ s['NAME'] }}" />
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <div class="mt-6 flex justify-end">
+          <button type="submit" class="bg-red-600 text-white px-4 py-2 rounded">Submit</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

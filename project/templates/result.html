@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Result</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 min-h-screen p-6">
+    <div class="max-w-2xl mx-auto bg-white p-6 rounded shadow">
+      {% if mock_mode %}
+        <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-4">
+          <p class="font-bold">Test Mode Active</p>
+          <p>SMS messages are not actually being sent. To send real messages, remove SMS_DISABLED=1</p>
+        </div>
+      {% endif %}
+
+      <h2 class="text-lg font-semibold mb-4">SMS Results</h2>
+      {% if sent %}
+        <div class="mb-4">
+          <h3 class="font-medium">Messages {% if mock_mode %}(Mock){% endif %} sent:</h3>
+          <ul class="list-disc list-inside">
+            {% for s in sent %}
+              <li>
+                {{ s.usn }} -> {{ s.phone }}
+                {% if s.request_id and s.request_id.startswith('MOCK') %}
+                  <span class="text-yellow-600">(Test mode - no actual SMS sent)</span>
+                {% else %}
+                  <span class="text-green-600">(Request ID: {{ s.request_id }})</span>
+                {% endif %}
+              </li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% else %}
+        <div class="mb-4 text-gray-600">No messages were sent.</div>
+      {% endif %}
+
+      {% if errors %}
+        <div class="text-red-600">
+          <h3 class="font-medium">Errors:</h3>
+          <ul>
+            {% for e in errors %}
+              <li>{{ e }}</li>
+            {% endfor %}
+          </ul>
+        </div>
+      {% endif %}
+
+      <div class="mt-6">
+        <a href="{{ url_for('index') }}" class="text-blue-600">Back to upload</a>
+      </div>
+    </div>
+  </body>
+</html>
